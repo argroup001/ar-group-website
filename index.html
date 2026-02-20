@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<title>AR GROUP</title>
+<style>
+/* --- ১. গ্লোবাল এবং ভেরিয়েবল স্টাইল --- */
+        :root {
+            --gold: #b8860b;
+            --bright-gold: #ffd700;
+            --off-white: #f5f1dc;
+            --dark: #111;
+            --light: #ffffff;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: var(--off-white);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* হেডার */
+        .header-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #000;
+            border-bottom: 1px solid var(--gold);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-container { display: flex; align-items: center; gap: 10px; }
+        .logo-small { width: 50px; height: auto; }
+        .brand-text h1 { font-size: 18px; margin: 0; color: var(--bright-gold); }
+        .brand-text p { font-size: 10px; margin: 0; color: #ccc; font-style: italic; }
+
+        .nav-links a {
+            color: var(--bright-gold);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            border: 1px solid var(--gold);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        /* হিরো সেকশন */
+        .hero-section {
+            padding: 80px 20px;
+            background-color: #F8F9FA;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://i.postimg.cc/ZqqG9TRG/company.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            opacity: 0.04;
+            z-index: 1;
+        }
+
+        .hero-content { position: relative; z-index: 2; }
+        .hero-section h1 { font-size: 60px; color: #eaaa08; margin: 0; font-family: 'Arial Black', sans-serif; letter-spacing: 5px; }
+        .hero-sub1 { font-size: 22px; color: #822405; font-weight: bold; margin: 10px 0; }
+
+        .hero-cards { display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+        .hero-card {
+            position: relative; width: 180px; height: 220px;
+            border-radius: 12px; overflow: hidden; border: 2px solid var(--gold);
+            text-decoration: none; transition: 0.4s;
+        }
+        .hero-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); }
+        .hero-card span { position: absolute; bottom: 10px; left: 0; right: 0; color: gold; font-weight: bold; }
+        .hero-card:hover { transform: translateY(-5px); }
+
+        /* প্রোডাক্ট গ্রিড */
+        section { padding: 60px 20px; scroll-margin-top: 80px; }
+        section h2 { font-family: 'Dancing Script', cursive; font-size: 32px; color: var(--gold); }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; padding: 0; list-style: none; max-width: 1200px; margin: 0 auto;
+        }
+
+.product-list li {
+    background: linear-gradient(145deg, #fff8e1, #fff1c1);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 480px;
+    border: 1px solid #ddd;
+    transition: all 0.4s ease; /* smoother hover */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* light shadow */
+}
+
+.product-list li:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.product-list h3 {
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.price-badge {
+    position: absolute; 
+    top: 10px; 
+    left: 10px; 
+    background: linear-gradient(45deg, #ffd700, #b8860b);
+    color: #000; 
+    padding: 5px 10px; 
+    font-weight: bold; 
+    border-radius: 8px; 
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.img-container {
+    position: relative;
+    height: 220px;
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.img-container img {
+    max-width: 100%;   /* width পূর্ণ ব্যবহার করবে */
+    max-height: 100%;  /* height এখনও container অনুযায়ী */
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+
+.img-container:hover img {
+    transform: scale(1.08); /* subtle zoom */
+}
+
+
+.product-desc {
+    font-size: 14px;
+    color: #555;
+    max-height: 80px;  /* collapsed অবস্থায় */
+    overflow: hidden;
+    line-height: 1.5;
+    transition: max-height 0.4s ease;
+}
+
+.product-desc.expanded {
+    max-height: 1000px; /* যথেষ্ট বড়, text accommodate করবে */
+}
+
+
+
+
+        /* --- বাটন স্টাইল ও হোভার ইফেক্ট --- */
+        .buy-btn { 
+            background: #000; 
+            color: gold; 
+            border: 1px solid gold; 
+            padding: 12px 25px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: all 0.3s ease; /* স্মুথ ট্রানজিশন */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* হোভার করলে গ্লো করবে */
+        .buy-btn:hover { 
+            background: var(--gold); 
+            color: #000; 
+            box-shadow: 0 0 15px rgba(184, 134, 11, 0.7); /* গ্লো ইফেক্ট */
+            transform: scale(1.05); /* সামান্য বড় হবে */
+        }
+
+        .buy-btn-small { 
+            background: #000; 
+            color: gold; 
+            border: 1px solid gold; 
+            padding: 8px; 
+            border-radius: 20px; 
+            flex: 1; 
+            cursor: pointer; 
+            font-size: 12px; 
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn-small:hover { 
+            background: gold; 
+            color: #000; 
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+
+        .read-more-btn { 
+            background: #eee; 
+            border: none; 
+            padding: 8px; 
+            border-radius: 20px; 
+            flex: 1; 
+            cursor: pointer; 
+            font-size: 12px; 
+            transition: 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background: #ddd;
+            transform: translateY(-2px);
+        }
+
+        /* কার্ট বাটন গ্লো */
+        #cart {
+            position: fixed; bottom: 20px; right: 20px; 
+            background: #000; color: gold;
+            width: 70px; height: 70px; border-radius: 50%; 
+            border: 2px solid gold;
+            display: flex; flex-direction: column; 
+            justify-content: center; align-items: center;
+            font-size: 10px; cursor: pointer; z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+
+        #cart:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); /* কার্ট হোভার গ্লো */
+            transform: rotate(-10deg) scale(1.1);
+        }
+        /* কার্ট */
+        #cart {
+            position: fixed; bottom: 20px; right: 20px; background: #000; color: gold;
+            width: 65px; height: 65px; border-radius: 50%; border: 2px solid gold;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            font-size: 10px; cursor: pointer; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        #cart-box {
+            display: none; position: fixed; bottom: 95px; right: 20px; width: 280px;
+            background: #111; color: gold; padding: 15px; border-radius: 10px; border: 1px solid gold; z-index: 2000;
+        }
+
+        /* যোগাযোগ */
+        .contact-new { background: #111; color: gold; padding: 50px 20px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .contact-card { border: 1px solid gold; padding: 15px; border-radius: 10px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none; box-sizing: border-box;}
+
+        @media (max-width: 480px) {
+            .hero-section h1 { font-size: 40px; }
+            .product-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .product-list li { min-height: 380px; padding: 10px; }
+            .hero-card { width: 45%; height: 160px; }
+        }
+
+.footer {
+    background-color: #000;
+    color: var(--bright-gold);
+    padding: 20px 0;
+    margin-top: 50px;
+    border-top: 2px solid var(--gold);
+}
+
+.footer-content p {
+    margin: 5px 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#current-year {
+    font-weight: bold;
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+    <div class="brand-container">
+        <img src="https://i.postimg.cc/ZqqG9TRG/company.png" class="logo-small" alt="Logo">
+        <div class="brand-text">
+            <h1>AR GROUP</h1>
+            <p>প্রকৃতির সেরা উপহার</p>
+        </div>
+    </div>
+    
+    <div class="nav-links">
+        <a href="#ar-organic">Organic</a>
+        <a href="#ar-aura">Aura</a>
+        <a href="#ar-medicine">Medicine</a>
+        <a href="#contact">যোগাযোগ</a>
+    </div>
+</div>
+
+<div class="hero-section">
+    <div class="hero-content"> <h1>AR GROUP</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub1">প্রাকৃতিক ও জৈব পণ্যের বিশ্বস্ত ঠিকানা</p>
+        <p class="hero-sub2">প্রাকৃতিক খাবার, প্রিমিয়াম আতর এবং প্রাকৃতিক ঔষধী পণ্য - সব কিছু এক জায়গায়</p>
+
+        <div class="hero-cards">
+            <a href="#ar-organic" class="hero-card">
+                <img src="https://i.postimg.cc/mDvJ6CwD/organic_food.png" alt="Organic Food">
+                <span>Organic Food</span>
+            </a>
+            
+            <a href="#ar-medicine" class="hero-card">
+                <img src="https://i.postimg.cc/KjtwXjqZ/organic_medicine.png" alt="Organic Medicine">
+                <span>Organic Medicine</span>
+            </a>
+            
+            <a href="#ar-aura" class="hero-card">
+                <img src="https://i.postimg.cc/PJ19GJ3X/premium_attar.png" alt="Premium Attar">
+                <span>Premium Attar</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<section id="ar-organic">
+    <h2>AR ORGANIC</h2>
+    <ul class="product-list"></ul>
+    <div style="margin-top: 30px;">
+        <button class="buy-btn" onclick="orderWhatsApp()">হোয়াটসঅ্যাপে অর্ডার করুন</button>
+    </div>
+</section>
+
+<section id="ar-aura">
+    <h2>AR AURA ESSENCE</h2>
+    <ul class="product-list"></ul>
+    <div style="margin-top: 30px;">
+        <button class="buy-btn" onclick="orderWhatsApp()">হোয়াটসঅ্যাপে অর্ডার করুন</button>
+    </div>
+</section>
+
+<section id="ar-medicine">
+    <h2>AR ORGANIC MEDICINE</h2>
+    <ul class="product-list"></ul>
+    <div style="margin-top: 30px;">
+        <button class="buy-btn" onclick="orderWhatsApp()">হোয়াটসঅ্যাপে অর্ডার করুন</button>
+    </div>
+</section>
+
+<section id="contact" class="contact-new">
+  <h2>যোগাযোগ করুন</h2>
+  <p class="contact-sub">আমরা সবসময় আপনার সেবায় প্রস্তুত</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>📞 ফোন</h3>
+      <p><a href="tel:01837464114">01837464114</a></p>
+    </div>
+
+    <div class="contact-card">
+      <h3>💬 WhatsApp</h3>
+      <p>
+        <a href="https://wa.me/8801837464114" target="_blank">
+          এখনই চ্যাট করুন
+        </a>
+      </p>
+    </div>
+
+    <div class="contact-card">
+     <h3>📧 ইমেইল</h3>
+     <p>
+       <a href="mailto:aragro001@gmail.com">
+         aragro001@gmail.com
+       </a>
+      </p>
+    </div>
+
+    <div class="contact-card">
+      <h3>📍 ঠিকানা</h3>
+      <p>Cumilla, Bangladesh</p>
+    </div>
+  </div>
+
+  <form class="contact-form" onsubmit="sendMessage(event)">
+    <input type="text" placeholder="আপনার নাম" required>
+    <input type="tel" placeholder="ফোন নম্বর" required>
+    <textarea placeholder="আপনার বার্তা লিখুন" required></textarea>
+    <button type="submit" class="buy-btn">বার্তা পাঠান</button>
+  </form>
+</section>
+
+
+<script>
+
+let cart = [];
+
+// ১) সব প্রোডাক্টের লিস্ট এখানে (ভবিষ্যতে নতুন কিছু যোগ করতে হলে শুধু এখানে করবেন)
+const products = [
+  {
+    name: "কালোজিরা ফুলের মধু ১ কেজি",
+    price: 1200,
+    desc: `
+    ডেসক্রিপশন:🌿 কালো জিরা ফুলের মধু (Black Cumin Flower Honey)
+    পুরোপুরি প্রাকৃতিক ও খাঁটি, কালো জিরা ফুলের মধু আমাদের গ্রামীণ বাগান থেকে সংগ্রহ করা হয়েছে। এই মধু তার স্বতন্ত্র ঘন সোনালি রঙ, মিষ্টি কিন্তু সামান্য তিক্ত স্বাদ, এবং সমৃদ্ধ সুগন্ধের জন্য পরিচিত। প্রতিটি ড্রপে রয়েছে খাঁটি প্রাকৃতিক পুষ্টি, যা প্রতিদিনের স্বাস্থ্যের জন্য উপকারী।
+
+    উপকারিতা:
+    শক্তি বৃদ্ধি ও দৈনন্দিন ক্লান্তি কমাতে সহায়ক
+    প্রাকৃতিক অ্যান্টি-অক্সিড্যান্ট ও রোগপ্রতিরোধ ক্ষমতা বাড়াতে সাহায্য করে
+    হজম শক্তি উন্নত করতে সহায়ক
+    সর্দি, কাশির প্রাকৃতিক সহায়ক
+
+    বিশেষত্ব:
+    100% খাঁটি, কোন রঙ বা কেমিক্যাল ছাড়া
+    হালকা জেলি বা ক্রিস্টালাইজেশন হতে পারে, যা প্রাকৃতিক স্বাভাবিক গুণাবলী নির্দেশ করে
+    গ্রামীণ প্রাকৃতিক পরিবেশ থেকে সরাসরি সংগ্রহ
+
+    পরামর্শ:
+    দিনে ১–২ চামচ সরাসরি বা গরম পানিতে মিশিয়ে ব্যবহার করুন
+    শিশুরা ১ বছরের আগে না খাওয়ানোই ভালো`,
+    img: "https://i.imgur.com/OLSNp07.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "গ্রাম্য চাকের মধু ১ কেজি",
+    price: 1300,
+    desc: `
+    ডেসক্রিপশন:🌿 গ্রাম্য চাকের মধু 🌿
+    পুরোপুরি প্রাকৃতিক ও খাঁটি গ্রাম্য চাকের মধু। আমাদের গ্রামীণ মৌচাক থেকে সংগ্রহ করা এই মধু সম্পূর্ণ রাসায়নিক মুক্ত। 
+    মিষ্টি স্বাদ ও গাঢ় সোনালি রঙের জন্য এটি পরিচিত। প্রতিদিন সকালে একটি চামচ গ্রাম্য মধু স্বাস্থ্য বজায় রাখতে এবং শক্তি বৃদ্ধি করতে সাহায্য করে।`,
+    img: "https://i.imgur.com/HILDoUD.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "লিচু ফুলের মধু ১ কেজি",
+    price: 800,
+    desc: `
+    ডেসক্রিপশন:🌸 লিচু ফুলের মধু 🌸
+    পুরোপুরি প্রাকৃতিক ও খাঁটি লিচু ফুলের মধু। লিচু ফুল থেকে সংগ্রহ করা এই মধু হালকা সুগন্ধি এবং মিষ্টি স্বাদের জন্য পরিচিত। প্রতিদিনের স্বাস্থ্য বজায় রাখতে এবং শক্তি বৃদ্ধিতে সহায়ক।`,
+    img: "https://i.imgur.com/McOH3lL.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "কোল্ড প্রেস নারকেল তেল ১ লিটার",
+    price: 1300,
+    desc: `
+    ডেসক্রিপশন:
+    🥥 কোল্ড প্রেস নারকেল তেল  
+    পুরোপুরি প্রাকৃতিক ও খাঁটি নারকেল তেল।  
+    কোল্ড প্রেস পদ্ধতিতে তৈরি হওয়ায় তেল retains সমস্ত পুষ্টি ও সুগন্ধ।  
+    চুল, ত্বক ও রান্নার জন্য উপযুক্ত। প্রতিদিন ব্যবহার করলে স্বাস্থ্যও ভালো থাকে।`,
+    img: "https://i.imgur.com/qwU9hyu.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "কাঠের ঘানিতে বাঙ্গা সরিষার তেল ১ লিটার",
+    price: 250,
+    desc: `ডেসক্রিপশন:
+    🌾 কাঠের ঘানিতে তৈরি বাঙ্গা সরিষার তেল  
+    শতভাগ প্রাকৃতিক ও বিশুদ্ধ।  
+    কাঠের ঘানিতে চাপা প্রক্রিয়ায় সরিষার তেল retains সমস্ত স্বাদ ও পুষ্টি।  
+    রান্নায় এবং শরীরের যত্নে ব্যবহার উপযোগী।`,
+    img: "https://i.imgur.com/ewTtawO.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "অর্শঘন্ধা (Ashwagandha, Ashwagandha) পাউডার 1kg",
+    price: 1000,
+    desc: `
+    ডেসক্রিপশন:
+    অর্শঘন্ধা (Ashwagandha, Ashwagandha) পাউডার আয়ুর্বেদিক ওষুধ হিসেবে বহু বছরের ব্যবহারে পরিচিত। এর উপকারিতা মূলত মানসিক, শারীরিক ও হরমোনাল স্বাস্থ্যের জন্য। বিস্তারিতভাবে দেখি:
+    শক্তি ও সহনশীলতা বৃদ্ধি: ক্লান্তি ও দুর্বলতা কমাতে সাহায্য করে।
+    পেশীর স্বাস্থ্য: পেশী শক্তি ও গঠন বাড়াতে ব্যবহৃত হয়।
+    দৈহিক টোন ও সামঞ্জস্য: শরীরের সাধারণ টোন এবং ইমিউনিটি উন্নত করতে সাহায্য করে। হরমোনাল ও প্রজনন স্বাস্থ্য
+    টেস্টোস্টেরন ও প্রজনন ক্ষমতা: পুরুষদের প্রজনন স্বাস্থ্য এবং টেস্টোস্টেরন লেভেল বৃদ্ধি করতে সহায়ক।
+    মহিলাদের হরমোনাল ভারসাম্য: পিরিয়ড ও হরমোনের অস্বাভাবিকতা কমাতে সাহায্য করতে পারে। 
+    অন্যান্য স্বাস্থ্য উপকারিতা
+
+    ইমিউনিটি বুস্টার: রোগ প্রতিরোধ ক্ষমতা বৃদ্ধি করে।
+    রক্তচাপ ও রক্ত শর্করা নিয়ন্ত্রণে সাহায্য করতে পারে।
+    প্রতিরোধী অ্যান্টি-অক্সিডেন্ট প্রভাব: কোষকে ক্ষতিকর ফ্রি র‍্যাডিকেল থেকে রক্ষা করে।
+    
+    নিয়ম ও পরামর্শ:
+    সাধারণত ১–৩ গ্রাম পাউডার দিনে ১–২ বার দুধ বা জল দিয়ে খাওয়া হয়।
+
+    💡গর্ভবতী মহিলারা বা বিশেষ ওষুধ নিচ্ছেন তাদের ডাক্তার পরামর্শ ছাড়া ব্যবহার করা উচিৎ নয়।`,
+    img: "https://i.postimg.cc/TwNrGLLt/ara-sagana-dha.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "চিয়া সীড (Chia Seeds, Chia Seeds) 1kg ",
+    price: 800,
+    desc: `
+    ডেসক্রিপশন:
+    এটি সুপারফুড হিসেবে বিশ্বব্যাপী পরিচিত এবং পুষ্টিতে সমৃদ্ধ
+    পুষ্টিগুণ
+
+    ওমেগা-৩ ফ্যাটি অ্যাসিড: হৃৎপিণ্ড ও মস্তিষ্কের স্বাস্থ্যের জন্য উপকারী।
+    ডায়েটারি ফাইবার: হজম শক্তি বাড়ায়, পেটের সুস্থতা বজায় রাখে।
+    প্রোটিন ও অ্যামিনো অ্যাসিড: পেশী গঠন ও শক্তি বৃদ্ধিতে সাহায্য করে।
+    মিনারেলস: ক্যালসিয়াম, ম্যাগনেসিয়াম, ফসফরাস ইত্যাদি।
+    অ্যান্টি-অক্সিডেন্ট: কোষকে ক্ষতি থেকে রক্ষা করে। 
+    
+    স্বাস্থ্য উপকারিতা
+    হজম ও ওজন নিয়ন্ত্রণ: ফাইবার থাকার কারণে দীর্ঘ সময় ভরা অনুভূতি দেয়।
+    হৃৎপিণ্ড স্বাস্থ্য: ওমেগা-৩ ফ্যাটি অ্যাসিড ও ফাইবার রক্তচাপ ও কোলেস্টেরল নিয়ন্ত্রণে সহায়ক।
+    রক্তে শর্করা নিয়ন্ত্রণ: ডায়াবেটিস রোগীদের জন্য সহায়ক।
+    হাড়ের স্বাস্থ্য: ক্যালসিয়াম ও ম্যাগনেসিয়ামের কারণে হাড় শক্ত রাখে।
+    এনার্জি বুস্টার: প্রোটিন ও ফাইবার শরীরকে দীর্ঘ সময় শক্তি দেয়।
+    
+    ব্যবহার
+
+    স্মুদি ও জুসে: হেলদি ড্রিংক হিসেবে।
+    দুধ বা জল দিয়ে জেল তৈরি করে: প্যানকেক, ওটমিল বা ডেজার্টে ব্যবহার।
+    স্যালাড ও দইতে ছিটিয়ে: পুষ্টি বাড়াতে।
+    
+   💡 নোট: প্রথমে অল্প পরিমাণে ব্যবহার করুন, কারণ অনেক ফাইবার হজমের সমস্যা করতে পারে।`,
+    img: "https://i.postimg.cc/prgzhwBB/চ_য়_স_ড.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "বিট রুট পাউডার (Beetroot Powder, Beetroot Powder) 1kg",
+    price: 1000,
+    desc: `
+    ডেসক্রিপশন:পুষ্টিগুণ
+    নাইট্রেট সমৃদ্ধ: রক্তনালীর স্বাস্থ্য ও রক্তচাপ নিয়ন্ত্রণে সাহায্য করে।
+    ভিটামিন ও খনিজ: ভিটামিন সি, ফোলেট, লোহা, ম্যাগনেসিয়াম।
+    অ্যান্টি-অক্সিডেন্ট: বেটালেইন নামক শক্তিশালী অ্যান্টি-অক্সিডেন্ট থাকে।
+    ফাইবার: হজম শক্তি বৃদ্ধি করে।
+    
+    স্বাস্থ্য উপকারিতা
+    রক্তচাপ নিয়ন্ত্রণ: নাইট্রেট রক্তনালীর প্রসারণে সাহায্য করে।
+    এনার্জি ও সহনশীলতা: রক্তে অক্সিজেন সরবরাহ বাড়ায়, ব্যায়ামে সহায়ক।
+    ডিটক্সিফিকেশন: লিভারের স্বাস্থ্য রক্ষা ও বিষাক্ত পদার্থ দূর করতে সাহায্য করে।
+    হৃদরোগ প্রতিরোধ: অ্যান্টি-অক্সিডেন্ট ও নাইট্রেট হৃৎপিণ্ডের জন্য ভালো।
+    ত্বক ও চুলের স্বাস্থ্য: রঙিন অ্যান্টি-অক্সিডেন্ট ত্বককে উজ্জ্বল রাখে।
+
+    ব্যবহার
+    স্মুদি ও জুসে: ১–২ চা চামচ বিট রুট পাউডার।
+    দুধ বা ওটমিলের সঙ্গে মেশানো।
+    বেকিং বা ডেজার্টে রঙ ও পুষ্টি যোগ করতে।
+
+💡 নোট: যাদের রক্তচাপ খুব কম বা কিডনিতে সমস্যা আছে তারা ডাক্তারের পরামর্শ নিয়ে ব্যবহার করুন।
+    `,
+    img: "https://i.postimg.cc/MHhVMCY7/ব_টর_ট_প_উড_র.png",
+    section: "ar-organic"
+  },
+
+
+ {
+    name: "ঘী (Ghee, Ghee) 500g ",
+    price: 800,
+    desc: `
+    ডেসক্রিপশন:
+    পুষ্টিগুণ
+    স্বাস্থ্যকর ফ্যাট: সংবেদনশীল ফ্যাট যা সহজে হজম হয়।
+    ভিটামিন সমৃদ্ধ: ভিটামিন A, D, E ও K।
+    অ্যান্টি-অক্সিডেন্ট: মুক্ত কণার ক্ষতি (free radicals) কমায়।
+    
+    পুষ্টিগুণ
+    স্বাস্থ্যকর ফ্যাট: সংবেদনশীল ফ্যাট যা সহজে হজম হয়।
+    ভিটামিন সমৃদ্ধ: ভিটামিন A, D, E ও K।
+    অ্যান্টি-অক্সিডেন্ট: মুক্ত কণার ক্ষতি (free radicals) কমায়।
+    
+    স্বাস্থ্য উপকারিতা
+    হজম উন্নত করে: পেটকে শান্ত রাখে এবং পরিপাক প্রক্রিয়া সহজ করে।
+    এনার্জি বৃদ্ধি: শরীরকে দীর্ঘ সময় শক্তি দেয়।
+    ত্বক ও চুলের যত্ন: আয়ুর্বেদ অনুযায়ী ত্বক ও চুলের স্বাস্থ্য ভালো রাখে।
+    হাড়ের স্বাস্থ্য: ভিটামিন K ও D হাড়কে শক্ত রাখে।
+    প্রতিরোধ ক্ষমতা: রোগপ্রতিরোধ ক্ষমতা বাড়াতে সাহায্য করে।
+    
+    🔹 ব্যবহার
+    রান্নায়: ভাজা, কারি, রুটি বা দুধের সঙ্গে ব্যবহার।
+    আয়ুর্বেদিক: মুখে নিলে হজম উন্নত হয় বা ত্বকে ব্যবহার।
+    ডিজার্ট ও স্মুদি: স্বাদ ও পুষ্টি বাড়াতে।
+
+💡 নোট: পরিমিত মাত্রায় ব্যবহার করুন, কারণ এটি ক্যালোরিতে সমৃদ্ধ।
+    `,
+    img: "https://i.postimg.cc/qq9yhPGy/ঘ.png",
+    section: "ar-organic"
+  },
+
+  {
+    name: "Dunhil Icon 8ml",
+    price: 150,
+    desc: "ফ্রেশ আর সুন্দর সুগন্ধ, পুরুষ ও নারীর জন্য উপযোগী।",
+    img: "https://i.postimg.cc/wMDZKMfp/item.png",
+    section: "ar-aura"
+  },
+  {
+    name: "Vampire Blood 8ml",
+    price: 200,
+    desc: "বোল্ড এবং দীর্ঘস্থায়ী সুগন্ধি। যারা একটু অন্যরকম সুঘ্রাণ পছন্দ করেন।",
+    img: "https://i.postimg.cc/wMDZKMfp/item.png",
+    section: "ar-aura"
+  },
+  {
+    name: "Good Body Halua",
+    price: 800,
+    desc: `GOOD BODY HALUA
+
+    স্থায়ী ভাবে স্বাস্থ্যবান হউন।
+
+    ⬛ ছেলে -মেয়ে উভয়ে সেবন করে স্থায়ী ভাবে মোটা স্বাস্থ্য ও সুঠাম দেহের অধিকারি হন।
+    📣 চিকন স্বাস্থ্য স্থায়ী ভাবে মোটা করুন,।
+
+    চিকন স্বাস্থ্য_স্থায়ী_ভাবে_মোটা_করুন ।
+    💯% কার্যকর। 💯% অরিজিনাল
+    উপকারিতাঃ
+    ✅ স্থায়ীভাবে মোটা হবেন।
+    ✅ খাবারে রুচি বাড়াবে
+    ✅ ৫/৭ কেজি ওজন বাড়বে।
+    ✅ শরীর দুর্বলতা কমাবে।
+    ✅ পেট ফাঁপা দূর করে
+    ✅ হালকা পাতলা শরীরকে ওজন বাড়িয়ে চেহারাকে করে তোলে সুন্দর এবং স্মার্ট
+    ✅ এটি গ্রহণের পাশাপাশি ব্যায়াম করলে শরীর দৃঢ় এবং সুগঠিত হয়
+    ✅ হজম শক্তি বৃদ্ধি করে
+    ✅ ক্ষুধা মন্দা দূর করে
+    ✅ শরীরকে শক্তিশালী করে।
+    সম্পূর্ণ প্রাকৃতিক উপাদান দিয়ে তৈরি হওয়ায় কোনো পার্শ্বপ্রত্রিয়া নেই।,`,
+    img: "https://i.imgur.com/ZjroAHr.jpeg",
+    section: "ar-medicine"
+  },
+
+  {
+    name: "মেছতা ও দাগমুক্ত ত্বকের একমাত্র ভরসা!",
+    price: 800,
+    desc: `Antimelasma Serum – মেছতা ও দাগমুক্ত ত্বকের একমাত্র ভরসা!
+
+দীর্ঘদিন ধরে ত্বকে মেছতার দাগ বা পুরনো ব্রণের দাগে বিরক্ত?
+Antimelasma Serum এমন একটি উন্নতমানের স্কিন কেয়ার প্রোডাক্ট যা ত্বকের গভীরে কাজ করে মেছতা, ব্রণের দাগ ও কালচে ছোপ ধীরে ধীরে হালকা করে, এবং ত্বককে করে উজ্জ্বল, দাগহীন ও প্রাণবন্ত।
+
+এটি প্রাকৃতিক উপাদানে তৈরি হওয়ায় সেনসিটিভ ত্বকেও সহজে ব্যবহার করা যায় — কোনো রকম পার্শ্বপ্রতিক্রিয়া ছাড়াই!
+---
+
+🔥 কেন Antimelasma Serum ব্যবহার করবেন?
+
+✅ মেছতা ও পিগমেন্টেশন হালকা করে
+✅ ব্রণের কালো দাগ দূর করে
+✅ ত্বকের রঙের অসমতা ঠিক করে
+✅ সেনসিটিভ ত্বকেও নিরাপদ
+✅ প্রাকৃতিক উপাদানে তৈরি, কেমিক্যাল-মুক্ত
+✅ ছেলে-মেয়ে উভয়ের জন্য উপযোগী
+✅ ত্বক করে মসৃণ, ফর্সা ও দাগহীন
+✅ প্রতিদিন ব্যবহারে ফলাফল দৃশ্যমান
+---
+
+👉 অর্ডার করুন এখনই এবং ফিরে পান আপনার স্বপ্নের দাগহীন উজ্জ্বল ত্বক – সম্পূর্ণ নিরাপদ ও পার্শ্বপ্রতিক্রিয়া ছাড়াই!
+📦 স্টকে সীমিত, তাই দেরি না করে আজই নিয়ে নিন!`,
+    img: "https://i.imgur.com/8eao8O6.jpeg",
+    section: "ar-medicine"
+  }
+
+];
+
+// ২) পেজ লোড হওয়ার সময় যা যা হবে
+window.onload = () => {
+    // আগের সেভ করা কার্ট চেক
+    let saved = localStorage.getItem("cart");
+    if(saved){
+        cart = JSON.parse(saved);
+        updateCartUI();
+    }
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+    // স্ক্রিনে প্রোডাক্টগুলো দেখানো
+    loadProducts();
+
+    // লেখা ছোট হলে 'Read more' বাটন লুকানো
+    setTimeout(checkReadMoreButtons, 100); 
+};
+
+// ৩) প্রোডাক্টগুলো HTML-এ বসানোর ফাংশন
+function loadProducts() {
+    products.forEach(p => {
+        const ul = document.querySelector(`#${p.section} .product-list`);
+        if(!ul) return; 
+        
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <h3>${p.name}</h3>
+            <p class="product-desc collapsed">${p.desc}</p>
+            
+            <div class="img-container">
+                <span class="price-badge">৳ ${p.price}</span>
+                <img src="${p.img}" alt="${p.name}" loading="lazy">
+            </div>
+            
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button class="read-more-btn" onclick="toggleReadMore(this)">বিস্তারিত</button>
+                <button class="buy-btn-small" onclick="addToCart('${p.name}', ${p.price})">কার্টে যোগ করুন</button>
+            </div>
+        `;
+        ul.appendChild(li);
+    });
+}
+
+function checkReadMoreButtons() {
+    document.querySelectorAll(".product-list li").forEach(li => {
+        const desc = li.querySelector(".product-desc");
+        const btn = li.querySelector(".read-more-btn");
+        if(!desc || !btn) return;
+
+        // scrollHeight > 80px হলে বাটন দেখাবে
+        if(desc.scrollHeight <= 80) {
+            btn.style.display = "none";
+        } else {
+            btn.style.display = "inline-block";
+        }
+    });
+}
+
+function toggleReadMore(btn){
+    const li = btn.closest("li");
+    const desc = li.querySelector(".product-desc");
+    desc.classList.toggle("expanded");
+    btn.innerText = desc.classList.contains("expanded") ? "সংক্ষেপে" : "বিস্তারিত";
+}
+
+
+
+function addToCart(name, price) {
+    let item = cart.find(i => i.name === name);
+    if(item) item.qty++;
+    else cart.push({name, price, qty:1});
+    updateCartUI();
+    alert(name + " কার্টে যোগ হয়েছে!");
+}
+
+function removeFromCart(index){
+    cart.splice(index, 1);
+    updateCartUI();
+}
+
+function updateCartUI(){
+    let list = document.getElementById("cart-items");
+    list.innerHTML = "";
+    let total = 0;
+    cart.forEach((item, index) => {
+        let li = document.createElement("li");
+        li.style.fontSize = "14px";
+        li.style.marginBottom = "8px";
+        li.innerHTML = `${item.name} x${item.qty} - ${item.price * item.qty} tk <button onclick="removeFromCart(${index})">❌</button>`;
+        list.appendChild(li);
+        total += item.price * item.qty;
+    });
+
+    document.getElementById("cart-total").innerText = "Total: " + total + " taka";
+    document.getElementById("cart-count").innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function orderWhatsApp() {
+    if(cart.length === 0){ alert("আপনার কার্ট খালি!"); return; }
+    let message = "🛒 *নতুন অর্ডার (AR GROUP)*:%0A%0A";
+    let total = 0;
+    cart.forEach((item, index) => {
+        message += `✅ *${item.name}* %0A   পরিমাণ: ${item.qty} %0A   দাম: ${item.price * item.qty} টাকা%0A%0A`;
+        total += item.price * item.qty;
+    });
+    message += `💰 *সর্বমোট বিল: ${total} টাকা*`;
+    let phone = "8801837464114";
+    window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+}
+
+function toggleCart(){
+    let box = document.getElementById("cart-box");
+    box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+}
+
+// রিড মোর বাটনের টেক্সটও বাংলায় পরিবর্তন করতে এই ফাংশনটি আপডেট করুন
+function toggleReadMore(btn){
+    let desc = btn.parentElement.parentElement.querySelector('.product-desc');
+    desc.classList.toggle("expanded");
+    btn.innerText = desc.classList.contains("expanded") ? "সংক্ষেপে" : "বিস্তারিত";
+}
+
+
+function sendMessage(e){
+    e.preventDefault();
+    const name = e.target[0].value;
+    const phone = e.target[1].value;
+    const msg = e.target[2].value;
+    let text = `👤 নাম: ${name}%0A📞 ফোন: ${phone}%0A💬 বার্তা: ${msg}`;
+    window.open("https://wa.me/8801837464114?text=" + text, "_blank");
+}
+
+</script>
+
+<div id="cart" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>টি পণ্য
+</div>
+
+<div id="cart-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">🛒 আপনার কার্ট</h3>
+        <button onclick="toggleCart()" style="background:none; border:none; color:red; cursor:pointer; font-weight:bold;">বন্ধ করুন</button>
+    </div>
+    <hr style="border:0.5px solid #333;">
+    <ul id="cart-items" style="list-style:none; padding:0; max-height:250px; overflow-y:auto;"></ul>
+    <p id="cart-total" style="font-weight:bold; border-top:1px solid #333; padding-top:10px;"></p>
+    <button class="buy-btn" style="width:100%; margin:10px 0 0 0;" onclick="orderWhatsApp()">অর্ডার নিশ্চিত করুন</button>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; <span id="current-year"></span> **AR GROUP**. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p style="font-size: 12px; color: #888;">Developed by AR GROUP Team Managing Director:- TARAQUL ISLAM 
+        MANAGER:- AHSANUL GONI MANAGER:- ABDULLAH SEAKH </p>
+    </div>
+</footer>
+
+</body>
+</html>
